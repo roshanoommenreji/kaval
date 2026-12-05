@@ -19,12 +19,12 @@ dependencies = [
 [project.optional-dependencies]
 gateway = [
     "fastapi>=0.165.0",
-    "uvicorn[standard]>=0.54.0",
-    "httpx>=0.27",
+    "uvicorn[standard]>=0.55.0",
+    "httpx>=0.29.0",
     # Slack ChatOps (KAV-55, ADR-0026): the outbound Socket Mode connection and chat.postMessage.
     # Pure stdlib-plus-websocket-client under the hood — no aiohttp needed, since this gateway
     # is sync SQLAlchemy throughout and the builtin Socket Mode client runs its own threads.
-    "slack_sdk>=3.47.0",
+    "slack_sdk>=3.48.0",
 ]
 agent = [
     # Calls Ollama for embeddings (KAV-40) and chat (KAV-41). The correlator image does not
@@ -32,21 +32,21 @@ agent = [
     # (kaval_agent.context, .index_runbooks, .diagnose; Lab 10, Lab 11) get it from
     # `uv sync --all-extras`. The deployed diagnosis worker (KAV-87) takes httpx alone from the
     # `diagnoser` extra below, so the image does not also carry anthropic and boto3.
-    "httpx>=0.27",
+    "httpx>=0.29.0",
     # Bedrock escalation (KAV-44, ADR-0019): the Mantle client (anthropic.AnthropicBedrockMantle)
     # signs requests with SigV4 via boto3's own default credential chain (env vars, a named
     # profile, or an instance role — never a key committed anywhere), so boto3 is a real runtime
     # dependency here, not incidental. Laptop-only for the same reason httpx above is: nothing
     # decides how the deployed agent gets triggered yet (ADR-0016).
-    "anthropic>=2.10.0",
-    "boto3>=1.44.6",
+    "anthropic>=2.16.0",
+    "boto3>=1.44.17",
 ]
 diagnoser = [
     # The diagnosis worker that runs in the agent image (KAV-87, ADR-0055): it calls Ollama for
     # embeddings and chat. Its own extra, not `agent`, so the image does not also carry anthropic
     # and boto3: the worker has no Bedrock path and no AWS credentials, and a library it cannot
     # use is only more to patch.
-    "httpx>=0.27",
+    "httpx>=0.29.0",
 ]
 executor = [
     # The only client the executor needs (KAV-47): it talks to the Kubernetes API, not to
@@ -66,7 +66,7 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
     "mypy>=2.4.1",
-    "httpx2>=2.16.2",     # Starlette's TestClient (successor to httpx; Tom Christie, maintained by Pydantic)
+    "httpx2>=2.17.0",     # Starlette's TestClient (successor to httpx; Tom Christie, maintained by Pydantic)
 ]
 
 # The packing tool, listed a second time so uv.lock holds it with hashes (KAV-111): the images'
