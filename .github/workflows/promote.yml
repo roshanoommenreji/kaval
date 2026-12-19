@@ -71,7 +71,7 @@ jobs:
             "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64"
           echo "${COSIGN_SHA256}  cosign" | sha256sum --check --strict
           chmod +x cosign
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           # The same role release.yml publishes with. This job only describes and reads images
           # (the role can read the five repositories since KAV-138); the role's trust policy
@@ -84,7 +84,7 @@ jobs:
       # their signatures. Its `registry` output is the address the check names (it holds the
       # account number; the login step above hides it in every later line of this public log).
       - id: ecr
-        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
       - name: resolve (a release like v0.4.2, or an image tag, to the image tag)
         id: resolve
         shell: bash
